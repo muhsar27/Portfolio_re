@@ -11,7 +11,7 @@ A modern, high-performance web developer portfolio built with **React**, **Vite*
 * **Live Development Server**: `http://localhost:3000`
 * **Featured Client Project**: [CLOB Group Live Platform](https://clobgroup.netlify.app/)
 * **GitHub**: [@muhsar27](https://github.com/muhsar27)
-* **Email**: [muhsar4321@gmail.com](mailto:muhsar4321@gmail.com)
+* **Email**: [sarumimuhammad87@gmail.com](mailto:sarumimuhammad87@gmail.com)
 
 ---
 
@@ -127,7 +127,7 @@ npm run preview
 **Muhammad Sarumi**
 * **Role**: Electrical Engineer & Full-Stack Web Developer
 * **GitHub**: [@muhsar27](https://github.com/muhsar27)
-* **Email**: [muhsar4321@gmail.com](mailto:muhsar4321@gmail.com)
+* **Email**: [sarumimuhammad87@gmail.com](mailto:sarumimuhammad87@gmail.com)
 
 ---
 

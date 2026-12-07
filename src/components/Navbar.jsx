@@ -51,7 +51,7 @@ export default function Navbar() {
               </svg>
             </a>
             <a
-              href="mailto:muhsar4321@gmail.com"
+              href="mailto:sarumimuhammad87@gmail.com"
               aria-label="Email"
               className="text-[#9c9c9c] hover:text-[#3f8e00] transition-colors p-1"
             >
@@ -99,7 +99,7 @@ export default function Navbar() {
             </a>
           ))}
           <div className="pt-2 border-t border-[#2d2d2d] flex justify-between items-center">
-            <span className="text-xs text-[#757575] font-mono">muhsar4321@gmail.com</span>
+            <span className="text-xs text-[#757575] font-mono">sarumimuhammad87@gmail.com</span>
             <a
               href="#contact"
               onClick={() => setMobileMenuOpen(false)}

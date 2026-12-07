@@ -8,22 +8,48 @@ export default function Contact() {
   })
   const [submitted, setSubmitted] = useState(false)
   const [loading, setLoading] = useState(false)
+  const [error, setError] = useState('')
 
   const handleChange = (e) => {
     const { name, value } = e.target
     setFormData((prev) => ({ ...prev, [name]: value }))
   }
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault()
     setLoading(true)
+    setError('')
 
-    // Simulate sending message
-    setTimeout(() => {
+    try {
+      const response = await fetch('https://formsubmit.co/ajax/sarumimuhammad87@gmail.com', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          email: formData.email,
+          mobile: formData.mobile || 'Not provided',
+          message: formData.message,
+          _subject: 'New message from your Portfolio',
+          _template: 'table',
+          _captcha: 'false',
+        }),
+      })
+
+      const data = await response.json()
+
+      if (response.ok && (data.success === 'true' || data.success === true)) {
+        setSubmitted(true)
+        setFormData({ email: '', mobile: '', message: '' })
+      } else {
+        setError(data.message || 'Unable to send message right now. Please try emailing directly.')
+      }
+    } catch {
+      setError('Network error while sending message. Please try again or email directly.')
+    } finally {
       setLoading(false)
-      setSubmitted(true)
-      setFormData({ email: '', mobile: '', message: '' })
-    }, 800)
+    }
   }
 
   return (
@@ -50,13 +76,13 @@ export default function Contact() {
 
             <div className="flex flex-col gap-4 pt-2">
               <a
-                href="mailto:muhsar4321@gmail.com"
+                href="mailto:sarumimuhammad87@gmail.com"
                 className="flex items-center gap-3 text-sm font-mono text-gray-300 hover:text-[#3f8e00] transition-colors p-2 rounded bg-[#1a1a1a] border border-[#2a2a2a]"
               >
                 <svg className="w-4 h-4 fill-current text-[#3f8e00]" viewBox="0 0 24 24">
                   <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
                 </svg>
-                <span className="truncate">muhsar4321@gmail.com</span>
+                <span className="truncate">sarumimuhammad87@gmail.com</span>
               </a>
 
               <a
@@ -148,6 +174,15 @@ export default function Contact() {
                     className="bg-[#f8f8f8] text-[#080808] text-sm font-mono px-3.5 py-2.5 rounded border border-[#d8d8d8] focus:border-[#3f8e00] focus:ring-1 focus:ring-[#3f8e00] outline-none placeholder:text-[#757575] resize-none"
                   />
                 </div>
+
+                {error && (
+                  <div className="p-3 rounded bg-red-500/10 border border-red-500/40 text-red-300 font-mono text-xs leading-relaxed">
+                    {error}{' '}
+                    <a href="mailto:sarumimuhammad87@gmail.com" className="underline text-white">
+                      sarumimuhammad87@gmail.com
+                    </a>
+                  </div>
+                )}
 
                 {/* Submit CTA matching template */}
                 <button
