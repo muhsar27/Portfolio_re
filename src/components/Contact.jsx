@@ -21,25 +21,22 @@ export default function Contact() {
     setError('')
 
     try {
-      const response = await fetch('https://formsubmit.co/ajax/sarumimuhammad87@gmail.com', {
+      const payload = new FormData()
+      payload.append('access_key', 'b8b257dd-b226-425a-a182-92f55b6e7044')
+      payload.append('subject', 'New message from your Portfolio')
+      payload.append('from_name', 'Portfolio Contact Form')
+      payload.append('email', formData.email)
+      payload.append('mobile', formData.mobile || 'Not provided')
+      payload.append('message', formData.message)
+
+      const response = await fetch('https://api.web3forms.com/submit', {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Accept: 'application/json',
-        },
-        body: JSON.stringify({
-          email: formData.email,
-          mobile: formData.mobile || 'Not provided',
-          message: formData.message,
-          _subject: 'New message from your Portfolio',
-          _template: 'table',
-          _captcha: 'false',
-        }),
+        body: payload,
       })
 
       const data = await response.json()
 
-      if (response.ok && (data.success === 'true' || data.success === true)) {
+      if (response.ok && data.success) {
         setSubmitted(true)
         setFormData({ email: '', mobile: '', message: '' })
       } else {
