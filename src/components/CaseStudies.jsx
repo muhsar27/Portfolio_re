@@ -44,46 +44,6 @@ export const caseStudyData = [
       'Direct concierge connection flows converting web visitors into advisory leads',
     ],
   },
-  {
-    id: 'streampay-fintech',
-    tag: 'Fintech & Web3',
-    tagBg: 'bg-[#d0e6ff]',
-    tagText: 'text-[#000aff]',
-    btnBg: 'bg-[#000aff] hover:bg-[#1a23ff] border border-[#3d47ff]',
-    title: 'StreamPay — Decentralized Payment Gateway & Merchant Portal',
-    description:
-      'Architected a high-throughput payment engine integrating Stellar network rails with a responsive merchant dashboard. Features sub-second payment verification, automated multi-currency settlement, and live websocket transaction streams.',
-    image: '/assets/3f9d7.png',
-    stack: ['Go', 'TypeScript', 'React', 'TailwindCSS', 'PostgreSQL', 'Docker'],
-    metrics: ['< 3s Settlement Time', '100% Non-Custodial', 'Automated Invoicing'],
-    detailedOverview:
-      'Traditional cross-border payments suffer from high transaction fees and multi-day settlement delays. StreamPay bridges decentralized ledger technology with modern web application engineering. The backend, built with Go, continuously polls ledger state and emits instant push events to React frontend clients via WebSockets.',
-    features: [
-      'Low-latency WebSocket transaction stream providing immediate payment confirmation',
-      'Non-custodial merchant authentication with granular API key management',
-      'Responsive React dashboard with historical volume analytics and exportable CSV ledgers',
-    ],
-  },
-  {
-    id: 'trustrove-security',
-    tag: 'Web Security',
-    tagBg: 'bg-[#e0fff8]',
-    tagText: 'text-[#2ab090]',
-    btnBg: 'bg-[#2ab090] hover:bg-[#23997d] border border-[#48c9ab]',
-    title: 'TrusTrove — Trustless Web Escrow & Milestone Verification Platform',
-    description:
-      'Engineered an automated digital escrow web application with cryptographic contract validations, multi-sig approval workflows, and client-side key protection designed for remote contractor agreements.',
-    image: '/assets/21b38.png',
-    stack: ['TypeScript', 'Next.js', 'React', 'TailwindCSS', 'Web3', 'Docker'],
-    metrics: ['Zero Counterparty Risk', 'Multi-Sig Approval', 'Instant Dispute Resolution'],
-    detailedOverview:
-      'Freelancers and clients frequently encounter trust deficits when delivering software contracts. TrusTrove provides a trustless intermediary interface. Funds are held in cryptographically guaranteed escrow until both parties sign off on milestone deliverables, preventing unilateral payment withholding.',
-    features: [
-      'Milestone tracking interface with encrypted deliverable upload verification',
-      'Two-party multisig release mechanism with automated timeout resolution',
-      'Client-side key derivation and cryptographic hash verification to ensure zero data leakage',
-    ],
-  },
 ]
 
 export default function CaseStudies({ onSelectProject }) {

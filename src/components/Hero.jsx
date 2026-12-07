@@ -30,7 +30,7 @@ export default function Hero() {
               Full-Stack Web Developer & Systems Engineer
             </p>
             <p className="font-mono text-[#9c9c9c] text-sm sm:text-base leading-relaxed max-w-xl">
-              Electrical Engineer with a strong foundation in backend development, secure cloud architecture, and modern web applications. Specialized in crafting reliable systems with <strong>Go</strong>, <strong>TypeScript</strong>, <strong>React</strong>, and <strong>Docker</strong>.
+              Electrical Engineer with a strong foundation in backend development and modern web applications. Specialized in crafting reliable systems with <strong>Go</strong>, <strong>TypeScript</strong>, <strong>React</strong>, and <strong>Docker</strong>.
             </p>
           </div>
 
@@ -60,7 +60,7 @@ export default function Hero() {
           </div>
 
           {/* Engineering Strengths */}
-          <div className="grid grid-cols-3 gap-6 pt-4 border-t border-[#1b1b1b] w-full max-w-lg">
+          <div className="grid grid-cols-2 gap-6 pt-4 border-t border-[#1b1b1b] w-full max-w-md">
             <div>
               <div className="font-heading font-extrabold text-2xl text-white">B.Sc. EE</div>
               <div className="text-xs text-[#757575] font-mono">Electrical Eng.</div>
@@ -68,10 +68,6 @@ export default function Hero() {
             <div>
               <div className="font-heading font-extrabold text-2xl text-[#3f8e00]">Go & TS</div>
               <div className="text-xs text-[#757575] font-mono">Core Languages</div>
-            </div>
-            <div>
-              <div className="font-heading font-extrabold text-2xl text-white">Cloud/Sec</div>
-              <div className="text-xs text-[#757575] font-mono">AWS & Security</div>
             </div>
           </div>
         </div>
