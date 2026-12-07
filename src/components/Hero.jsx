@@ -6,8 +6,7 @@ export default function Hero() {
     { name: 'React', label: 'React.js' },
     { name: 'TypeScript', label: 'TypeScript' },
     { name: 'Docker', label: 'Docker' },
-    { name: 'AWS', label: 'AWS Cloud' },
-    { name: 'PostgreSQL', label: 'PostgreSQL' },
+    { name: 'MySQL', label: 'MySQL' },
   ]
 
   return (
@@ -60,13 +59,13 @@ export default function Hero() {
           </div>
 
           {/* Engineering Strengths */}
-          <div className="grid grid-cols-2 gap-6 pt-4 border-t border-[#1b1b1b] w-full max-w-md">
+          <div className="grid grid-cols-2 gap-6 pt-4 border-t border-[#1b1b1b] w-full max-w-lg">
             <div>
               <div className="font-heading font-extrabold text-2xl text-white">B.Sc. EE</div>
               <div className="text-xs text-[#757575] font-mono">Electrical Eng.</div>
             </div>
             <div>
-              <div className="font-heading font-extrabold text-2xl text-[#3f8e00]">Go & TS</div>
+              <div className="font-heading font-extrabold text-2xl text-[#3f8e00]">Go, TS & Python</div>
               <div className="text-xs text-[#757575] font-mono">Core Languages</div>
             </div>
           </div>
@@ -93,7 +92,7 @@ export default function Hero() {
         <p className="font-mono text-sm text-[#757575] uppercase tracking-widest mb-4">
           Core Engineering Tech Stack
         </p>
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-3 items-center">
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3 items-center">
           {techLogos.map((tech) => (
             <div
               key={tech.name}
