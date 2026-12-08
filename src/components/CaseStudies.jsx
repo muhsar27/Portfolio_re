@@ -54,7 +54,7 @@ export const caseStudyData = [
     githubUrl: 'https://github.com/muhsar27/flyrank-ai/tree/main/CRUD_API',
     description:
       'Built a RESTful Task Management CRUD API during my internship at FlyRank AI using Node.js and Express 5. Supports full Create, Read, Update, and Delete workflows, a dedicated /health endpoint, and interactive Swagger UI documentation powered by an OpenAPI 3.0 YAML specification.',
-    image: '/assets/flyrank-crud-api.svg',
+    image: '/assets/flyrank-crud-api.png',
     stack: ['Node.js', 'Express.js', 'OpenAPI 3.0', 'Swagger UI', 'YAML.js', 'REST API'],
     metrics: ['FlyRank AI Internship', 'Full CRUD Lifecycle', 'Interactive /docs UI'],
     detailedOverview:
@@ -139,7 +139,11 @@ export default function CaseStudies({ onSelectProject }) {
                   {/* Action Buttons */}
                   <div className="flex flex-wrap items-center gap-3 mt-2">
                     <button
-                      onClick={() => onSelectProject(item)}
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation()
+                        onSelectProject(item)
+                      }}
                       className={`flex items-center gap-3 px-6 py-3 rounded text-white font-mono font-bold text-sm transition-all duration-150 active:scale-95 ${item.btnBg}`}
                     >
                       <span>View details</span>

@@ -4,6 +4,7 @@ import { createPortal } from 'react-dom'
 export default function ProjectModal({ project, onClose }) {
   const onCloseRef = useRef(onClose)
   onCloseRef.current = onClose
+  const mouseDownOnBackdropRef = useRef(false)
 
   useEffect(() => {
     const handleKeyDown = (e) => {
@@ -24,7 +25,15 @@ export default function ProjectModal({ project, onClose }) {
   return createPortal(
     <div
       className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6 bg-black/85"
-      onClick={onClose}
+      onMouseDown={(e) => {
+        mouseDownOnBackdropRef.current = e.target === e.currentTarget
+      }}
+      onClick={(e) => {
+        if (mouseDownOnBackdropRef.current && e.target === e.currentTarget) {
+          onClose()
+        }
+        mouseDownOnBackdropRef.current = false
+      }}
       role="dialog"
       aria-modal="true"
     >
