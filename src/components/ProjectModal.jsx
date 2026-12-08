@@ -1,29 +1,39 @@
-import React, { useEffect } from 'react'
+import React, { useEffect, useRef } from 'react'
+import { createPortal } from 'react-dom'
 
 export default function ProjectModal({ project, onClose }) {
+  const onCloseRef = useRef(onClose)
+  onCloseRef.current = onClose
+
   useEffect(() => {
     const handleKeyDown = (e) => {
-      if (e.key === 'Escape') onClose()
+      if (e.key === 'Escape') onCloseRef.current()
     }
     window.addEventListener('keydown', handleKeyDown)
+    const prevOverflow = document.body.style.overflow
     document.body.style.overflow = 'hidden'
 
     return () => {
       window.removeEventListener('keydown', handleKeyDown)
-      document.body.style.overflow = 'auto'
+      document.body.style.overflow = prevOverflow
     }
-  }, [onClose])
+  }, [])
 
   if (!project) return null
 
-  return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/85 animate-fadeIn">
+  return createPortal(
+    <div
+      className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6 bg-black/85"
+      onClick={onClose}
+      role="dialog"
+      aria-modal="true"
+    >
       <div
-        className="relative w-full max-w-3xl max-h-[90vh] overflow-y-auto bg-[#121212] border border-[#2d2d2d] rounded-2xl shadow-2xl text-white flex flex-col"
+        className="relative w-full max-w-3xl max-h-[90vh] bg-[#121212] border border-[#2d2d2d] rounded-2xl shadow-2xl text-white flex flex-col overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Modal Header Bar */}
-        <div className="sticky top-0 z-10 flex items-center justify-between px-6 py-4 bg-[#1b1b1b] border-b border-[#2d2d2d]">
+        <div className="shrink-0 flex items-center justify-between px-6 py-4 bg-[#1b1b1b] border-b border-[#2d2d2d]">
           <div className="flex items-center gap-3">
             <span className="w-2.5 h-2.5 rounded-full bg-[#3f8e00]" />
             <span className="font-mono text-xs uppercase tracking-widest text-gray-400">
@@ -31,6 +41,7 @@ export default function ProjectModal({ project, onClose }) {
             </span>
           </div>
           <button
+            type="button"
             onClick={onClose}
             aria-label="Close modal"
             className="w-8 h-8 rounded-full bg-[#252525] hover:bg-[#333333] text-gray-400 hover:text-white flex items-center justify-center transition-colors"
@@ -41,10 +52,10 @@ export default function ProjectModal({ project, onClose }) {
           </button>
         </div>
 
-        {/* Modal Body */}
-        <div className="p-6 sm:p-8 flex flex-col gap-6">
+        {/* Scrollable Modal Body */}
+        <div className="flex-1 min-h-0 overflow-y-auto p-6 sm:p-8 flex flex-col gap-6">
           {/* Main Image Banner */}
-          <div className="rounded-xl overflow-hidden border border-[#2a2a2a] bg-black aspect-[16/9]">
+          <div className="shrink-0 rounded-xl overflow-hidden border border-[#2a2a2a] bg-black aspect-[16/9]">
             <img
               src={project.image}
               alt={project.title}
@@ -148,7 +159,8 @@ export default function ProjectModal({ project, onClose }) {
           </div>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body
   )
 }
 
