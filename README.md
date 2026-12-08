@@ -35,6 +35,7 @@ A modern, high-performance web developer portfolio built with **React**, **Vite*
 - **Featured Case Studies**:
   - **Centric**: Peer-to-peer urban logistics marketplace built for **Wema Hackaholics 7.0 (YabaTech)** with a team of 4 ([Live Web App](https://orbit-billing-nomba.vercel.app/)).
   - **CLOB Group**: Curated Luxury Real Estate & Advisory Platform in Lagos ([Live Platform](https://clobgroup.netlify.app/)).
+  - **Task CRUD API (FlyRank AI)**: RESTful Task Management API built with Node.js, Express, and Swagger/OpenAPI 3.0 ([GitHub Repo](https://github.com/muhsar27/flyrank-ai/tree/main/CRUD_API)).
   - **SnippetBox Enterprise**: High-throughput web service in Go featuring connection pooling and TLS encryption.
 - **Recent Work**: Highlighted builds including the **AsciiArt Web Engine** (Go, [Live Site](https://ascii-art-web-mqal.onrender.com/)) and **PointBox UI** (React + TypeScript).
 - **Interactive Project Modal**: Deep dive into architecture breakdowns, key features delivered, metrics, and direct live deployment links.

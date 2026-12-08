@@ -44,6 +44,28 @@ export const caseStudyData = [
       'Direct concierge connection flows converting web visitors into advisory leads',
     ],
   },
+  {
+    id: 'flyrank-crud-api',
+    tag: 'Backend API • FlyRank AI Internship',
+    tagBg: 'bg-[#e8f5e0]',
+    tagText: 'text-[#3f8e00]',
+    btnBg: 'bg-[#3f8e00] hover:bg-[#357700] border border-[#62ba1b]',
+    title: 'Task CRUD API — RESTful Express & OpenAPI Service',
+    githubUrl: 'https://github.com/muhsar27/flyrank-ai/tree/main/CRUD_API',
+    description:
+      'Built a RESTful Task Management CRUD API during my internship at FlyRank AI using Node.js and Express 5. Supports full Create, Read, Update, and Delete workflows, a dedicated /health endpoint, and interactive Swagger UI documentation powered by an OpenAPI 3.0 YAML specification.',
+    image: '/assets/flyrank-crud-api.svg',
+    stack: ['Node.js', 'Express.js', 'OpenAPI 3.0', 'Swagger UI', 'YAML.js', 'REST API'],
+    metrics: ['FlyRank AI Internship', 'Full CRUD Lifecycle', 'Interactive /docs UI'],
+    detailedOverview:
+      'Developed as part of my backend engineering internship with FlyRank AI to deliver a clean, self-documented REST service. The API manages task resources with JSON request/response handling, automatic ID generation, explicit HTTP status codes, and a live Swagger UI mounted at /docs backed by a structured openapi.yaml specification.',
+    features: [
+      'Complete RESTful CRUD endpoints (GET, POST, PUT, DELETE) on /tasks and /tasks/:id',
+      'Interactive Swagger UI documentation served at /docs parsed from openapi.yaml via YAML.js',
+      'Dedicated API metadata root (/) and /health status endpoint for service monitoring',
+      'Clean Express 5 routing with JSON payload parsing and structured error responses',
+    ],
+  },
 ]
 
 export default function CaseStudies({ onSelectProject }) {
